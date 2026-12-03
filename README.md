@@ -6,7 +6,7 @@
 
 [![reward](https://make.fun/badge/news-image-20261203/bwirprj/news-image-20261203-v2/reward.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 
-A single 1024×1024 editorial poster for Thursday, 3 December 2026. It names the day, runs the day hour by hour in UTC, then gives 13 drawn scene panels across 12 regions and 6 fields, a world map with a red pin on every place in the news, a two-column list of 28 more sourced headlines, and the day in eight numbers. 41 stories in total, all designed for a picture editor to read at about 300 pixels across.
+A single 1024×1024 editorial poster for Thursday, 3 December 2026. It names the day, then gives 13 drawn scene panels across 12 regions and 6 fields, a world map with a red pin on every place in the news, a two-column list of 16 more sourced headlines, and the day in eight numbers. 29 stories in total, all designed for a picture editor to read at about 300 pixels across.
 
 The map is drawn from Natural Earth 110m land coastlines, embedded in `coast_data.py`, so the render needs no network and produces the same bytes on every run.
 

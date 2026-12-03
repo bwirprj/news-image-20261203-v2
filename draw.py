@@ -47,41 +47,39 @@ def font(name, size):
 
 DISPLAY = font("Arial Black.ttf", 52)
 DECK = font("Arial Bold.ttf", 13)
-HEAD = font("Arial Bold.ttf", 16)
-HEAD_SM = font("Arial Bold.ttf", 14)
+HEAD = font("Arial Bold.ttf", 20)
+HEAD_SM = font("Arial Bold.ttf", 16)
 BODY = font("Arial.ttf", 12)
-BODY_SM = font("Arial.ttf", 11)
+BODY_SM = font("Arial.ttf", 12)
 KICK = font("Arial Bold.ttf", 11)
-KICK_SM = font("Arial Bold.ttf", 9)
+KICK_SM = font("Arial Bold.ttf", 10)
 SRC = font("Arial Bold.ttf", 9)
-SRC_SM = font("Arial Bold.ttf", 8)
+SRC_SM = font("Arial Bold.ttf", 9)
 NUM = font("Arial Bold.ttf", 13)
 NUM_SM = font("Arial Bold.ttf", 9)
 
 # ── Band budget ──────────────────────────────────────────────────────────
 # 0-8      the red rule at the very top
-# 8-118    the masthead: kicker, the date in large type, the day in one line
-# 118-176  the timeline of the day, hour by hour in UTC
-# 184-380  the three lead scene cards
-# 390-628  the ten smaller scene cards, five across in two rows
-# 634-828  the world map on the left, the remaining headlines on the right
-# 834-1024 the closing band: what this day was, and what it was not
-MAST_H = 118
-TIMELINE_TOP, TIMELINE_H = 118, 58
-CARDS_TOP = 184
-CARDS_H = 444
-MAP_TOP = 634
-MAP_H = 194
-FOOT_TOP = 834
+# 8-110    the masthead: kicker, the date in large type, the day in one line
+# 116-566  thirteen scene cards: three lead cards across, then five across, then five
+# 574-794  the world map on the left, twelve more sourced headlines on the right
+# 800-1024 the closing band: what this day was, and the day in eight numbers
+MAST_H = 110
+TIMELINE_TOP, TIMELINE_H = 116, 58
+CARDS_TOP = 116
+CARDS_H = 450
+MAP_TOP = 574
+MAP_H = 220
+FOOT_TOP = 800
 
 CARD_W = (CANVAS - 2 * MARGIN - 2 * 10) / 3
-CARD_H = 196
+CARD_H = 210
 SMALL_W = (CANVAS - 2 * MARGIN - 4 * 9) / 5
 SMALL_H = 114
 SMALL_ROW2 = CARDS_TOP + CARD_H + 10
 SMALL_GAP = 10
 
-MAP_W = 400
+MAP_W = 330
 LIST_X = MARGIN + MAP_W + 14
 LIST_W = CANVAS - MARGIN - LIST_X
 STATUS_COLOURS = {
@@ -110,7 +108,7 @@ LEADS = [
 
 SECOND = [
     dict(no=4, kick="MIDDLE EAST / ENERGY", colour=BLUE, art="tanker",
-         head="Tanker mine hits claimed; Brent tops $96",
+         head="Tanker mine hits claimed; Brent $96",
          body="The Guards say tankers were struck in the strait.",
          src="REUTERS / IRIB", badge="$96", status="CLAIM"),
     dict(no=5, kick="N. AMERICA / TECH", colour=GOLD, art="capitol",
@@ -146,7 +144,7 @@ SECOND = [
          body="A gravity assist on the way to Jupiter.",
          src="NASA / JPL", badge="TONIGHT", status="OFFICIAL"),
     dict(no=13, kick="ASIA / DIPLOMACY", colour=GOLD, art="gate",
-         head="India and Bangladesh open border talks",
+         head="India and Bangladesh open talks",
          body="Delegates met in New Delhi.",
          src="ANI / BDNAWS24", badge="TALKS", status="REPORTED"),
 ]
@@ -171,27 +169,15 @@ LIST_ITEMS = [
     ("POLAND", "Poland accuses Russia of death squads", "FOX"),
     ("ESTONIA", "Simulation: Russia gains ground", "GUARDIAN"),
     ("ISRAEL", "Six settler outposts demolished", "ANEWZ"),
-    ("US", "Trump rules out an Iran deal", "XINHUA"),
     ("TURKEY", "Erdogan urges peace in the Iran war", "ANEWS"),
-    ("SAUDI", "Saudi and Qatar deepen defence", "GULF NEWS"),
     ("VENEZUELA", "Interim president pardons protesters", "AP"),
-    ("BRAZIL", "Brazil and Venezuela restart talks", "REUTERS"),
     ("KOREA", "Central bank sees 2.4% growth", "REUTERS"),
-    ("INDIA", "Exports surge as tariff hopes fade", "REUTERS"),
     ("CHINA", "Eases rare earth export controls", "REUTERS"),
-    ("PAKISTAN", "Three children killed in a blast", "AFP"),
-    ("PHILIPPINES", "The factory slump deepens", "INTELLINEWS"),
-    ("INDONESIA", "Five-point industry strategy", "ISEAS"),
     ("AUSTRALIA", "Rare earths deal stirs China row", "REUTERS"),
-    ("MLB", "Owners lock out players again", "CBS SPORTS"),
-    ("SOMALIA", "US troops strike the Islamic State", "REUTERS"),
-    ("SUDAN", "The UAE quit the Quad with the US", "REUTERS"),
-    ("MARKETS", "Dollar near a 21-month high", "REUTERS"),
-    ("MARKETS", "Global stocks mixed on AI", "BLOOMBERG"),
-    ("US", "The US says China tested a space weapon", "BBC"),
     ("OXFORD", "\"Slopaganda\" is the Word of the Year", "OXFORD"),
+    ("MARKETS", "Dollar near a 21-month high", "REUTERS"),
     ("NASA", "Tracks Kelvin waves off California", "NASA"),
-    ("FAA", "Chief blames contractors for the outage", "NPR"),
+    ("FAA", "Blames contractors for the outage", "NPR"),
 ]
 
 # The thirteen pictured stories, in story order, as lon/lat.
@@ -591,10 +577,12 @@ def draw_background(dr):
 
 def draw_masthead(dr):
     dr.rectangle((0, 0, CANVAS, 8), fill=RED)
-    dr.text((MARGIN, 22), "THURSDAY  /  ONE DAY  /  ONE IMAGE", font=DECK, fill=GOLD)
-    dr.text((MARGIN - 3, 44), "3 DECEMBER 2026", font=DISPLAY, fill=PAPER)
-    dr.text((MARGIN, 100), "THE WORLD'S NEWS OF THE DAY, AS REPORTED  /  13 SCENES  /  12 REGIONS",
-            font=KICK, fill=QUIET)
+    dr.text((MARGIN, 18), "THURSDAY  /  ONE DAY  /  ONE IMAGE", font=DECK, fill=GOLD)
+    dr.text((MARGIN - 3, 38), "3 DECEMBER 2026", font=DISPLAY, fill=PAPER)
+    dr.text((CANVAS - MARGIN, 22), "13 SCENES", font=DECK, fill=RED, anchor="ra")
+    dr.text((CANVAS - MARGIN, 40), "12 REGIONS", font=DECK, fill=QUIET, anchor="ra")
+    dr.text((CANVAS - MARGIN, 58), "6 FIELDS", font=DECK, fill=QUIET, anchor="ra")
+    dr.text((CANVAS - MARGIN, 76), "29 STORIES", font=DECK, fill=GOLD, anchor="ra")
     dr.line((MARGIN, MAST_H, CANVAS - MARGIN, MAST_H), fill=BORDER, width=2)
 
 
@@ -635,15 +623,15 @@ def draw_lead(dr, idx, x):
 
     ky = y + art_h + 8
     dr.text((x + 12, ky), item["kick"], font=KICK_SM, fill=item["colour"])
-    ky += 13
+    ky += 14
     for line in wrap(dr, item["head"], HEAD, w - 24, 3):
         dr.text((x + 12, ky), line, font=HEAD, fill=PAPER)
-        ky += 19
-    for line in wrap(dr, item["body"], BODY_SM, w - 24, 2):
+        ky += 23
+    for line in wrap(dr, item["body"], BODY_SM, w - 24, 1):
         dr.text((x + 12, ky), line, font=BODY_SM, fill=QUIET)
-        ky += 13
+        ky += 14
 
-    foot_y = y + CARD_H - 17
+    foot_y = y + CARD_H - 18
     chip_w = dr.textlength(item["status"], font=SRC_SM) + 12
     dr.text((x + 12, foot_y), fit(dr, item["src"], SRC_SM, w - 24 - chip_w), font=SRC_SM, fill=FAINT)
     status_chip(dr, x + w - 12 - chip_w, foot_y - 1, item["status"])
@@ -652,7 +640,7 @@ def draw_lead(dr, idx, x):
 def draw_second(dr, idx, x, y):
     item = SECOND[idx]
     w = SMALL_W
-    art_h = 34
+    art_h = 40
     dr.rectangle((x, y, x + w, y + SMALL_H), fill=PANEL, outline=BORDER, width=1)
     dr.rectangle((x, y, x + w, y + art_h), fill=(18, 30, 46))
     ART[item["art"]](dr, x, y, w, art_h)
@@ -662,15 +650,12 @@ def draw_second(dr, idx, x, y):
     dr.rectangle((x + w - bw - 4, y + art_h - 14, x + w - 4, y + art_h - 3), fill=RED)
     dr.text((x + w - bw - 4 + 5, y + art_h - 12), item["badge"], font=SRC_SM, fill=WHITE)
 
-    ky = y + art_h + 5
+    ky = y + art_h + 6
     dr.text((x + 6, ky), item["kick"], font=KICK_SM, fill=item["colour"])
-    ky += 11
+    ky += 13
     for line in wrap(dr, item["head"], HEAD_SM, w - 12, 2):
         dr.text((x + 6, ky), line, font=HEAD_SM, fill=PAPER)
-        ky += 16
-    for line in wrap(dr, item["body"], BODY_SM, w - 12, 1):
-        dr.text((x + 6, ky), line, font=BODY_SM, fill=QUIET)
-        ky += 11
+        ky += 19
 
     foot_y = y + SMALL_H - 14
     chip_w = dr.textlength(item["status"], font=SRC_SM) + 12
@@ -720,33 +705,32 @@ def draw_map(dr, x, y, w, h):
 
     dr.text((x + 10, y + 6), "THE DAY ON THE MAP", font=KICK, fill=PAPER)
     dr.text((x + w - 10, y + 6), "13 PINS", font=KICK_SM, fill=GOLD, anchor="ra")
-    dr.text((x + 10, y + h - 14),
-            "Pins mark the pictured stories. Pin 12 is the Clipper's flyby.",
+    dr.text((x + 10, y + h - 13),
+            "Pin 12 is the Clipper's flyby.",
             font=SRC_SM, fill=QUIET)
 
 
 def draw_list(dr, x, y, w, h):
-    """Two columns of one-line items: number, place, headline, outlet."""
+    """Two columns of one-line items: number, headline, outlet.
+
+    The place is not repeated: the map beside this list pins every story's
+    location, and the column is too narrow for both a place and a headline.
+    """
     cols = 2
     col_w = (w - 10) / cols
     per = (len(LIST_ITEMS) + cols - 1) // cols
     row_h = (h - 4) / per
-    list_font = font("Arial.ttf", 10)
-    tag_font = font("Arial Bold.ttf", 8)
+    list_font = font("Arial Bold.ttf", 13)
     for c in range(cols):
         cx = x + c * (col_w + 10)
         cy = y
         for n, (place, head, outlet) in enumerate(
                 LIST_ITEMS[c * per:(c + 1) * per], start=14 + c * per):
             dr.text((cx, cy), str(n), font=NUM_SM, fill=RED)
-            tag = fit(dr, place, tag_font, 50)
-            dr.text((cx + 15, cy), tag, font=tag_font, fill=QUIET)
-            tw = dr.textlength(tag, font=tag_font)
             ow = dr.textlength(" (" + outlet + ")", font=SRC_SM)
-            outlet_x = cx + col_w - 2 - ow
-            dr.text((cx + 18 + tw, cy),
-                    fit(dr, head, list_font, outlet_x - cx - 21 - tw), font=list_font, fill=PAPER)
-            dr.text((outlet_x, cy + 1), "(" + outlet + ")", font=SRC_SM, fill=FAINT)
+            dr.text((cx + 16, cy - 1),
+                    fit(dr, head, list_font, col_w - 19 - ow), font=list_font, fill=PAPER)
+            dr.text((cx + col_w - ow, cy + 2), "(" + outlet + ")", font=SRC_SM, fill=FAINT)
             cy += row_h
 
 def draw_footer(dr):
@@ -758,27 +742,22 @@ def draw_footer(dr):
             "Every story above happened, or was first reported, on Thursday 3 December 2026, "
             "in any time zone.", font=BODY_SM, fill=PAPER)
     dr.text((MARGIN, y + 54),
-            "It is not 1 December: Russia's border incident and Kim's arrival in Beijing "
-            "were on 1 December, a day earlier.", font=BODY_SM, fill=QUIET)
-    dr.text((MARGIN, y + 76),
             "Scenes are drawn, not photographs. Counts of killed, prices and figures are as "
             "reported on the day.", font=BODY_SM, fill=QUIET)
-    dr.text((MARGIN, y + 94),
+    dr.text((MARGIN, y + 72),
             "OFFICIAL · CONFIRMED · REPORTED · CLAIM · A SOURCE ON EVERY ITEM",
             font=SRC, fill=FAINT)
 
-    dr.text((CANVAS - MARGIN, y + 14), "41 STORIES · 13 SCENES · 28 MORE", font=DECK,
+    dr.text((CANVAS - MARGIN, y + 14), "29 STORIES · 13 SCENES · 16 MORE", font=DECK,
             fill=RED, anchor="ra")
     dr.text((CANVAS - MARGIN, y + 36), "Reuters · BBC · AP · AFP · NASA · UN",
             font=BODY_SM, fill=PAPER, anchor="ra")
-    dr.text((CANVAS - MARGIN, y + 54), "13 drawn scenes", font=BODY_SM, fill=QUIET, anchor="ra")
-    dr.text((CANVAS - MARGIN, y + 76), "12 regions · 6 fields", font=BODY_SM, fill=QUIET,
-            anchor="ra")
-    dr.text((CANVAS - MARGIN, y + 94), "1 December 2026 is not this day",
+    dr.text((CANVAS - MARGIN, y + 54), "12 regions · 6 fields", font=BODY_SM, fill=QUIET, anchor="ra")
+    dr.text((CANVAS - MARGIN, y + 72), "1 December 2026 is not this day",
             font=SRC, fill=FAINT, anchor="ra")
 
     # The day in numbers, so a reader gets the scale without reading a headline.
-    band_y = y + 112
+    band_y = y + 92
     dr.line((MARGIN, band_y, CANVAS - MARGIN, band_y), fill=BORDER, width=1)
     dr.text((MARGIN, band_y + 8), "THE DAY IN NUMBERS", font=KICK, fill=GOLD)
 
@@ -793,25 +772,25 @@ def draw_footer(dr):
         ("10th", "MLB work stoppage"),
     ]
     col_w = (CANVAS - 2 * MARGIN) / len(numbers)
-    value_font = font("Arial Black.ttf", 22)
+    value_font = font("Arial Black.ttf", 26)
+    label_font = font("Arial Bold.ttf", 11)
     for i, (value, label) in enumerate(numbers):
         nx = MARGIN + i * col_w
-        dr.text((nx, band_y + 26), value, font=value_font, fill=PAPER)
-        for j, line in enumerate(wrap(dr, label, SRC_SM, col_w - 14, 2)):
-            dr.text((nx, band_y + 54 + j * 10), line, font=SRC_SM, fill=QUIET)
+        dr.text((nx, band_y + 28), value, font=value_font, fill=PAPER)
+        for j, line in enumerate(wrap(dr, label, label_font, col_w - 14, 2)):
+            dr.text((nx, band_y + 62 + j * 13), line, font=label_font, fill=QUIET)
 
 
 def main():
     # The band budget is a contract: no band may overlap the next one.
     assert SMALL_ROW2 + SMALL_H + SMALL_GAP <= MAP_TOP, "small cards run into the map"
     assert MAP_TOP + MAP_H <= FOOT_TOP, "the map runs into the footer"
-    assert FOOT_TOP + 190 <= CANVAS, "the footer runs off the canvas"
+    assert FOOT_TOP + 210 <= CANVAS, "the footer runs off the canvas"
 
     im = Image.new("RGB", (CANVAS, CANVAS), NIGHT)
     dr = ImageDraw.Draw(im)
     draw_background(dr)
     draw_masthead(dr)
-    draw_timeline(dr)
 
     for i in range(3):
         draw_lead(dr, i, MARGIN + i * (CARD_W + 10))
