@@ -62,13 +62,16 @@ NUM_SM = font("Arial Bold.ttf", 9)
 # ── Band budget ──────────────────────────────────────────────────────────
 # 0-8      the red rule at the very top
 # 8-110    the masthead: kicker, the date in large type, the day in one line
-# 116-764  twelve scene cards, four across in three rows
-# 772-1024 the world map on the left, twelve more sourced headlines on the right
+# 116-140  the strip that says which nearby stories are NOT this day
+# 146-796  twelve scene cards, four across in three rows
+# 804-1024 the world map on the left, twelve more sourced headlines on the right
 MAST_H = 110
-CARDS_TOP = 116
-CARDS_H = 648
-MAP_TOP = 772
-MAP_H = 252
+NOTE_TOP = 116
+NOTE_H = 24
+CARDS_TOP = 146
+CARDS_H = 650
+MAP_TOP = 804
+MAP_H = 220
 
 CARD_W = (CANVAS - 2 * MARGIN - 3 * 9) / 4
 CARD_H = 210
@@ -77,9 +80,9 @@ SMALL_H = CARD_H
 SMALL_ROW2 = CARDS_TOP + CARD_H + 9
 SMALL_GAP = 9
 
-MAP_W = 440
+MAP_W = 428
 LIST_X = MARGIN + MAP_W + 14
-LIST_W = 348
+LIST_W = 360
 NUM_X = LIST_X + LIST_W + 16
 NUM_W = CANVAS - MARGIN - NUM_X
 STATUS_COLOURS = {
@@ -91,55 +94,55 @@ STATUS_COLOURS = {
 
 # ── Content ──────────────────────────────────────────────────────────────
 LEADS = [
-    dict(no=1, kick="EUROPE / WAR", colour=RED, art="kyiv",
-         head="Russian strikes kill at least 25 across Ukraine",
+    dict(no=1, kick="EUROPE / WAR", when="THU 05:40 UTC", colour=RED, art="kyiv",
+         head="Russian strikes kill at least 24 across Ukraine",
          body="Daylight missiles and drones hit the German embassy in Kyiv and a "
               "Kharkiv bus terminal.",
-         src="BBC / REUTERS / DW", badge="25 KILLED", status="CONFIRMED"),
-    dict(no=2, kick="AFRICA / MIGRATION", colour=VIOLET, art="boat",
-         head="Boat sinks off Mauritania: 224 dead, 171 saved",
-         body="The boat left Bargny in Senegal with some 300 people aboard.",
-         src="BBC / AFP / EURONEWS", badge="224 DEAD", status="OFFICIAL"),
-    dict(no=3, kick="EAST ASIA / DIPLOMACY", colour=GREEN, art="flags",
+         src="BBC / REUTERS / DW", badge="24 KILLED", status="CONFIRMED"),
+    dict(no=2, kick="AFRICA / MIGRATION", when="WED 2 DEC", colour=VIOLET, art="boat",
+         head="Boat sinks off Mauritania: 224 dead, toll disputed",
+         body="It left Bargny in Senegal. The IOM says more are missing.",
+         src="BBC / AFP / XINHUA", badge="224 DEAD", status="OFFICIAL"),
+    dict(no=3, kick="EAST ASIA / DIPLOMACY", when="THU 09:10 UTC", colour=GREEN, art="flags",
          head="Kim ends Beijing visit; Xi and Kim pledge closer ties",
-         body="Kim Jong Un ended a state visit to China and met Xi again.",
+         body="Kim Jong Un ended the first North Korean state visit to China in 44 years.",
          src="REUTERS / KYODO / DW", badge="STATE VISIT", status="CONFIRMED"),
 ]
 
 SECOND = [
-    dict(no=4, kick="MIDDLE EAST / ENERGY", colour=BLUE, art="tanker",
+    dict(no=4, kick="MIDDLE EAST / ENERGY", when="WED 2 DEC", colour=BLUE, art="tanker",
          head="Tanker mine hits claimed; Brent $96",
          body="The Guards say tankers were struck in the strait.",
          src="REUTERS / IRIB", badge="$96", status="CLAIM"),
-    dict(no=5, kick="N. AMERICA / TECH", colour=GOLD, art="capitol",
+    dict(no=5, kick="N. AMERICA / TECH", when="THU 14:00 UTC", colour=GOLD, art="capitol",
          head="Nvidia's Huang faces 12 hours of questions",
          body="A House hearing probed chip export controls.",
          src="REUTERS / CNBC", badge="12 HOURS", status="REPORTED"),
-    dict(no=6, kick="N. AMERICA / LAW", colour=ORANGE, art="gavel",
-         head="Judge pauses Fort Hood execution",
-         body="The order came hours before the shooting.",
-         src="BBC / DW", badge="PAUSED", status="REPORTED"),
-    dict(no=7, kick="N. AMERICA / WEATHER", colour=TEAL, art="storm",
+    dict(no=6, kick="E. ASIA / LAW", when="THU 11:42 KST", colour=ORANGE, art="court",
+         head="South Korea's top court upholds Kim Keon Hee's five-year term",
+         body="The former first lady's influence-peddling sentence was finalised.",
+         src="KOREA TIMES / JOONGANG", badge="5 YEARS", status="CONFIRMED"),
+    dict(no=7, kick="N. AMERICA / WEATHER", when="THU 07:30 UTC", colour=TEAL, art="storm",
          head="Storm floods roads in Southern California",
          body="Rain swamped roads; mudslides closed highways.",
          src="AP / LA TIMES", badge="20,000+", status="REPORTED"),
-    dict(no=8, kick="MIDDLE EAST / LAW", colour=RED, art="un",
+    dict(no=8, kick="MIDDLE EAST / LAW", when="THU 13:15 UTC", colour=RED, art="un",
          head="UN finds grounds for war crimes",
          body="It names Israel and Hezbollah both.",
          src="OHCHR / CNN", badge="UN REPORT", status="OFFICIAL"),
-    dict(no=9, kick="AFRICA / WAR", colour=GREEN, art="sudan",
+    dict(no=9, kick="AFRICA / WAR", when="THU 10:20 UTC", colour=GREEN, art="sudan",
          head="Blue Nile fighting in Sudan worsens",
          body="The UN says fighting along the river has grown.",
          src="UN NEWS / XINHUA", badge="BLUE NILE", status="OFFICIAL"),
-    dict(no=10, kick="EUROPE / DEFENCE", colour=BLUE, art="nato",
+    dict(no=10, kick="EUROPE / DEFENCE", when="THU 08:45 UTC", colour=BLUE, art="nato",
          head="NATO ministers meet in Brussels",
          body="Rubio warned the war could spread.",
          src="GUARDIAN / REUTERS", badge="MINISTERS", status="REPORTED"),
-    dict(no=11, kick="N. AMERICA / DISASTER", colour=ORANGE, art="quake",
-         head="Third quake in three days shakes Mexico",
-         body="Tremor was felt in the capital.",
-         src="CNN", badge="3 IN 3 DAYS", status="REPORTED"),
-    dict(no=12, kick="SPACE / SCIENCE", colour=VIOLET, art="space",
+    dict(no=11, kick="GLOBAL / CLIMATE", when="THU 06:00 UTC", colour=TEAL, art="heat",
+         head="November was the first month on record above 2C",
+         body="Copernicus put the global average at 2.05C above pre-industrial.",
+         src="COPERNICUS / LA TIMES", badge="2.05C", status="OFFICIAL"),
+    dict(no=12, kick="SPACE / SCIENCE", when="THU 20:14 UTC", colour=VIOLET, art="space",
          head="Europa Clipper flies by Earth tonight",
          body="A gravity assist on the way to Jupiter.",
          src="NASA / JPL", badge="TONIGHT", status="OFFICIAL"),
@@ -373,22 +376,6 @@ def art_capitol(dr, x, y, w, h):
                       cy + h * 0.15), fill=(150, 156, 164))
 
 
-def art_gavel(dr, x, y, w, h):
-    dr.rectangle((x, y, x + w, y + h * 0.72), fill=(214, 206, 190))
-    dr.rectangle((x + w * 0.10, y + h * 0.22, x + w * 0.90, y + h * 0.72), fill=(232, 226, 212))
-    for i in range(4):
-        cx = x + w * (0.16 + i * 0.19)
-        dr.rectangle((cx, y + h * 0.28, cx + w * 0.09, y + h * 0.72), fill=(96, 92, 86))
-    gx, gy = x + w * 0.30, y + h * 0.32
-    dr.polygon([(gx, gy), (gx + w * 0.30, gy - h * 0.16), (gx + w * 0.36, gy - h * 0.04),
-                (gx + w * 0.06, gy + h * 0.12)], fill=(112, 78, 48))
-    dr.rectangle((gx + w * 0.02, gy - h * 0.06, gx + w * 0.16, gy + h * 0.14), fill=(84, 58, 36))
-    px, py = x + w * 0.78, y + h * 0.60
-    dr.ellipse((px - w * 0.11, py - w * 0.11, px + w * 0.11, py + w * 0.11), fill=RED)
-    dr.rectangle((px - w * 0.06, py - w * 0.07, px - w * 0.02, py + w * 0.07), fill=WHITE)
-    dr.rectangle((px + w * 0.02, py - w * 0.07, px + w * 0.06, py + w * 0.07), fill=WHITE)
-
-
 def art_storm(dr, x, y, w, h):
     dr.rectangle((x, y, x + w, y + h * 0.66), fill=(112, 124, 140))
     for ox, oy, r in ((0.26, 0.24, 0.15), (0.44, 0.18, 0.17), (0.64, 0.26, 0.13)):
@@ -451,28 +438,6 @@ def art_nato(dr, x, y, w, h):
     dr.ellipse((cx - w * 0.09, cy - h * 0.16, cx + w * 0.09, cy - h * 0.02), fill=(226, 196, 150))
 
 
-def art_quake(dr, x, y, w, h):
-    dr.rectangle((x, y, x + w, y + h * 0.70), fill=(206, 190, 168))
-    bx = x + w * 0.16
-    dr.polygon([(bx, y + h * 0.70), (bx, y + h * 0.24), (x + w * 0.52, y + h * 0.30),
-                (x + w * 0.52, y + h * 0.70)], fill=(226, 216, 198))
-    dr.polygon([(x + w * 0.46, y + h * 0.30), (x + w * 0.52, y + h * 0.30),
-                (x + w * 0.50, y + h * 0.70), (x + w * 0.44, y + h * 0.70)],
-               fill=(198, 186, 166))
-    dr.rectangle((x, y + h * 0.70, x + w, y + h), fill=(170, 146, 118))
-    dr.line([(x, y + h * 0.74), (x + w * 0.22, y + h * 0.78), (x + w * 0.34, y + h * 0.70),
-             (x + w * 0.48, y + h * 0.82), (x + w * 0.62, y + h * 0.74),
-             (x + w * 0.78, y + h * 0.84), (x + w, y + h * 0.78)],
-            fill=(86, 62, 44), width=3)
-    for i in range(3):
-        dr.ellipse((x + w * (0.60 + i * 0.10), y + h * (0.10 + i * 0.05),
-                    x + w * (0.76 + i * 0.10), y + h * (0.26 + i * 0.05)),
-                   fill=(206, 192, 172))
-    sx = x + w * 0.06
-    dr.line([(sx, y + h * 0.30), (sx + w * 0.04, y + h * 0.24), (sx, y + h * 0.18),
-             (sx + w * 0.05, y + h * 0.10)], fill=RED, width=2)
-
-
 def art_space(dr, x, y, w, h):
     dr.rectangle((x, y, x + w, y + h), fill=(18, 26, 46))
     for i in range(22):
@@ -501,6 +466,53 @@ def art_space(dr, x, y, w, h):
             fill=(200, 196, 186), width=2)
 
 
+def art_court(dr, x, y, w, h):
+    dr.rectangle((x, y, x + w, y + h), fill=(28, 38, 54))
+    # The bench and the scales of justice behind it.
+    dr.rectangle((x + w * 0.30, y + h * 0.20, x + w * 0.70, y + h * 0.52),
+                 fill=(58, 50, 42))
+    dr.rectangle((x + w * 0.28, y + h * 0.16, x + w * 0.72, y + h * 0.24),
+                 fill=(78, 68, 56))
+    cx = x + w * 0.50
+    dr.rectangle((cx - w * 0.012, y + h * 0.26, cx + w * 0.012, y + h * 0.60),
+                 fill=(186, 178, 156))
+    dr.rectangle((cx - w * 0.16, y + h * 0.34, cx + w * 0.16, y + h * 0.37),
+                 fill=(186, 178, 156))
+    for sx in (cx - w * 0.16, cx + w * 0.16):
+        dr.line((sx, y + h * 0.36, sx, y + h * 0.46), fill=(150, 144, 126), width=2)
+        dr.arc((sx - w * 0.055, y + h * 0.44, sx + w * 0.055, y + h * 0.54),
+               0, 180, fill=(186, 178, 156), width=2)
+    # Two figures at the bench.
+    for fx, fc in ((0.40, (32, 48, 78)), (0.60, (140, 52, 60))):
+        px = x + w * fx
+        dr.ellipse((px - w * 0.035, y + h * 0.55, px + w * 0.035, y + h * 0.63), fill=fc)
+        dr.rectangle((px - w * 0.045, y + h * 0.63, px + w * 0.045, y + h * 0.92), fill=fc)
+    # The word on the verdict.
+    dr.rectangle((x + w * 0.36, y + h * 0.76, x + w * 0.64, y + h * 0.90),
+                 fill=(226, 222, 210))
+    dr.rectangle((x + w * 0.40, y + h * 0.81, x + w * 0.60, y + h * 0.85), fill=(180, 36, 42))
+
+
+def art_heat(dr, x, y, w, h):
+    dr.rectangle((x, y, x + w, y + h), fill=(22, 32, 48))
+    # A warming bar chart: the last bar breaks the 2C line.
+    base = y + h * 0.84
+    n = 9
+    bw = w * 0.075
+    gap = (w * 0.88 - n * bw) / (n - 1)
+    heights = [0.20, 0.26, 0.22, 0.34, 0.30, 0.42, 0.38, 0.56, 0.68]
+    for i, frac in enumerate(heights):
+        bx = x + w * 0.06 + i * (bw + gap)
+        bh = h * frac
+        colour = (206, 132, 46) if i < 8 else (198, 44, 48)
+        dr.rectangle((bx, base - bh, bx + bw, base), fill=colour)
+    # The 2C threshold.
+    ty = base - h * 0.50
+    dr.line((x + w * 0.04, ty, x + w * 0.96, ty), fill=(120, 210, 220), width=2)
+    dr.text((x + w * 0.06, ty - h * 0.16), "+2C", font=SRC_SM, fill=(120, 210, 220))
+    dr.line((x + w * 0.04, base, x + w * 0.96, base), fill=(90, 104, 124), width=2)
+
+
 ART = {
     "kyiv": art_kyiv,
     "boat": art_boat,
@@ -508,12 +520,12 @@ ART = {
     "un": art_un,
     "tanker": art_tanker,
     "capitol": art_capitol,
-    "gavel": art_gavel,
     "storm": art_storm,
     "sudan": art_sudan,
     "nato": art_nato,
-    "quake": art_quake,
     "space": art_space,
+    "court": art_court,
+    "heat": art_heat,
 }
 
 
@@ -541,10 +553,22 @@ def draw_masthead(dr):
     dr.text((MARGIN, 18), "THURSDAY  /  ONE DAY  /  ONE IMAGE", font=DECK, fill=GOLD)
     dr.text((MARGIN - 3, 38), "3 DECEMBER 2026", font=DISPLAY, fill=PAPER)
     dr.text((CANVAS - MARGIN, 22), "12 SCENES", font=DECK, fill=RED, anchor="ra")
-    dr.text((CANVAS - MARGIN, 40), "12 REGIONS", font=DECK, fill=QUIET, anchor="ra")
-    dr.text((CANVAS - MARGIN, 58), "6 FIELDS", font=DECK, fill=QUIET, anchor="ra")
+    dr.text((CANVAS - MARGIN, 40), "23 PLACES", font=DECK, fill=QUIET, anchor="ra")
+    dr.text((CANVAS - MARGIN, 58), "10 FIELDS", font=DECK, fill=QUIET, anchor="ra")
     dr.text((CANVAS - MARGIN, 76), "25 STORIES", font=DECK, fill=GOLD, anchor="ra")
     dr.line((MARGIN, MAST_H, CANVAS - MARGIN, MAST_H), fill=BORDER, width=2)
+
+
+def draw_not_today(dr):
+    """The nearby stories that are NOT this day, so a reader cannot misdate them."""
+    y = NOTE_TOP
+    dr.rectangle((MARGIN, y, CANVAS - MARGIN, y + NOTE_H), fill=(52, 26, 30),
+                 outline=(120, 54, 54), width=1)
+    dr.text((MARGIN + 8, y + 7), "NOT 3 DECEMBER:", font=SRC, fill=(236, 150, 140))
+    dr.text((MARGIN + 108, y + 7),
+            "Kim reached Beijing 1 Dec  ·  Estonia shut its Russia border 1 Dec  "
+            "·  The Kyiv strikes were reported overnight 2-3 Dec",
+            font=SRC_SM, fill=(226, 196, 190))
 
 
 def draw_card(dr, item, x, y):
@@ -562,13 +586,14 @@ def draw_card(dr, item, x, y):
 
     ky = y + art_h + 7
     dr.text((x + 11, ky), item["kick"], font=KICK_SM, fill=item["colour"])
+    dr.text((x + w - 11, ky), item["when"], font=SRC_SM, fill=FAINT, anchor="ra")
     ky += 13
     for line in wrap(dr, item["head"], HEAD, w - 22, 3):
         dr.text((x + 11, ky), line, font=HEAD, fill=PAPER)
-        ky += 25
+        ky += 24
     for line in wrap(dr, item["body"], BODY_SM, w - 22, 2):
         dr.text((x + 11, ky), line, font=BODY_SM, fill=QUIET)
-        ky += 14
+        ky += 13
 
     foot_y = y + CARD_H - 16
     chip_w = dr.textlength(item["status"], font=SRC_SM) + 12
@@ -624,21 +649,23 @@ def draw_map(dr, x, y, w, h):
 
 
 def draw_list(dr, x, y, w, h):
-    """One column of one-line items: number, headline, outlet.
+    """One column of one-line items: number, place, headline, outlet.
 
-    The place is not repeated: the map beside this list pins every story's
-    location, and one column keeps the whole headline on one line.
+    The place is a short caps tag so a reader can see where a story happened
+    without reading the map beside it, and one column keeps the headline whole.
     """
     head_h = 18
     row_h = (h - head_h - 2) / len(LIST_ITEMS)
-    list_font = font("Georgia Bold.ttf", 14)
+    list_font = font("Georgia Bold.ttf", 13)
     dr.text((x, y), "13 MORE STORIES", font=KICK, fill=GOLD)
     cy = y + head_h
     for n, (place, head, outlet) in enumerate(LIST_ITEMS, start=14):
         dr.text((x, cy), str(n), font=NUM_SM, fill=RED)
+        pw = dr.textlength(place, font=SRC_SM)
+        dr.text((x + 18, cy + 2), place, font=SRC_SM, fill=GOLD)
         tw = dr.textlength(head, font=list_font)
-        dr.text((x + 18, cy - 1), head, font=list_font, fill=PAPER)
-        dr.text((x + 24 + tw, cy + 2), "(" + outlet + ")", font=SRC_SM, fill=FAINT)
+        dr.text((x + 26 + pw, cy - 1), head, font=list_font, fill=PAPER)
+        dr.text((x + 32 + pw + tw, cy + 2), "(" + outlet + ")", font=SRC_SM, fill=FAINT)
         cy += row_h
 
 
@@ -648,7 +675,7 @@ def draw_numbers(dr, x, y, w, h):
     value_font = font("Arial Black.ttf", 26)
     label_font = font("Arial Bold.ttf", 11)
     numbers = [
-        ("25", "killed in Ukraine"),
+        ("24", "killed in Ukraine"),
         ("224", "dead off Mauritania"),
         ("96", "Brent crude, dollars"),
         ("850+", "drones downed overnight"),
@@ -671,6 +698,7 @@ def main():
     dr = ImageDraw.Draw(im)
     draw_background(dr)
     draw_masthead(dr)
+    draw_not_today(dr)
 
     cards = LEADS + SECOND
     for i, item in enumerate(cards):
