@@ -6,8 +6,8 @@ import { copyFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const byteLimit = 1024 * 1024;
-const sideLimit = 1024;
+const byteLimit = 1024 * 1024;      // 1 MiB maximum
+const sideLimit = 1024;              // max canvas side
 const repositoryRoot = fileURLToPath(new URL('.', import.meta.url));
 const posterPath = join(repositoryRoot, 'entry.png');
 const outputDirectory = process.env.MAKEFUN_OUTPUT_DIR || '/output';
