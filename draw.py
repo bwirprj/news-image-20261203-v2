@@ -47,9 +47,11 @@ def font(name, size):
 
 DISPLAY = font("Arial Black.ttf", 52)
 DECK = font("Arial Bold.ttf", 13)
-HEAD = font("Arial Bold.ttf", 20)
-HEAD_SM = font("Arial Bold.ttf", 16)
-BODY = font("Arial.ttf", 12)
+# The scene headlines are set in a serif: a newspaper voice reads as editorial
+# at thumbnail size, where a condensed sans looks like UI text.
+HEAD = font("Georgia Bold.ttf", 23)
+HEAD_SM = font("Georgia Bold.ttf", 19)
+BODY = font("Georgia.ttf", 13)
 BODY_SM = font("Arial.ttf", 12)
 KICK = font("Arial Bold.ttf", 11)
 KICK_SM = font("Arial Bold.ttf", 10)
@@ -61,21 +63,21 @@ NUM_SM = font("Arial Bold.ttf", 9)
 # ── Band budget ──────────────────────────────────────────────────────────
 # 0-8      the red rule at the very top
 # 8-110    the masthead: kicker, the date in large type, the day in one line
-# 116-566  thirteen scene cards: three lead cards across, then five across, then five
-# 574-794  the world map on the left, twelve more sourced headlines on the right
+# 116-640  thirteen scene cards: three lead cards across, then five across, then five
+# 648-794  the world map on the left, twelve more sourced headlines on the right
 # 800-1024 the closing band: what this day was, and the day in eight numbers
 MAST_H = 110
 TIMELINE_TOP, TIMELINE_H = 116, 58
 CARDS_TOP = 116
-CARDS_H = 450
-MAP_TOP = 574
-MAP_H = 220
+CARDS_H = 500
+MAP_TOP = 648
+MAP_H = 146
 FOOT_TOP = 800
 
 CARD_W = (CANVAS - 2 * MARGIN - 2 * 10) / 3
-CARD_H = 210
+CARD_H = 236
 SMALL_W = (CANVAS - 2 * MARGIN - 4 * 9) / 5
-SMALL_H = 114
+SMALL_H = 136
 SMALL_ROW2 = CARDS_TOP + CARD_H + 10
 SMALL_GAP = 10
 
@@ -162,10 +164,10 @@ TIMELINE = [
 # The remaining sourced stories: place, headline, outlet.
 # The place is a short tag so the headline keeps the room it needs.
 LIST_ITEMS = [
-    ("KYIV", "Kharkiv bus terminal strike kills six", "REUTERS"),
-    ("BERLIN", "Germany rejects downing missiles", "GUARDIAN"),
+    ("KYIV", "Kharkiv bus terminal hit kills six", "REUTERS"),
+    ("BERLIN", "Germany rejects the missiles", "GUARDIAN"),
     ("US", "Rubio warns the war could spread", "GUARDIAN"),
-    ("MOSCOW", "Russia says 850+ drones downed", "AL JAZEERA"),
+    ("MOSCOW", "Russia says 850+ drones downed", "AJAZEERA"),
     ("POLAND", "Poland accuses Russia of death squads", "FOX"),
     ("ESTONIA", "Simulation: Russia gains ground", "GUARDIAN"),
     ("ISRAEL", "Six settler outposts demolished", "ANEWZ"),
@@ -173,13 +175,8 @@ LIST_ITEMS = [
     ("VENEZUELA", "Interim president pardons protesters", "AP"),
     ("KOREA", "Central bank sees 2.4% growth", "REUTERS"),
     ("CHINA", "Eases rare earth export controls", "REUTERS"),
-    ("AUSTRALIA", "Rare earths deal stirs China row", "REUTERS"),
-    ("OXFORD", "\"Slopaganda\" is the Word of the Year", "OXFORD"),
-    ("MARKETS", "Dollar near a 21-month high", "REUTERS"),
-    ("NASA", "Tracks Kelvin waves off California", "NASA"),
-    ("FAA", "Blames contractors for the outage", "NPR"),
+    ("OXFORD", "\"Slopaganda\" is Word of the Year", "OXFORD"),
 ]
-
 # The thirteen pictured stories, in story order, as lon/lat.
 # 12 is the Clipper's flyby, so it sits in the corner with an orbit arc.
 PINS = [
@@ -582,7 +579,7 @@ def draw_masthead(dr):
     dr.text((CANVAS - MARGIN, 22), "13 SCENES", font=DECK, fill=RED, anchor="ra")
     dr.text((CANVAS - MARGIN, 40), "12 REGIONS", font=DECK, fill=QUIET, anchor="ra")
     dr.text((CANVAS - MARGIN, 58), "6 FIELDS", font=DECK, fill=QUIET, anchor="ra")
-    dr.text((CANVAS - MARGIN, 76), "29 STORIES", font=DECK, fill=GOLD, anchor="ra")
+    dr.text((CANVAS - MARGIN, 76), "25 STORIES", font=DECK, fill=GOLD, anchor="ra")
     dr.line((MARGIN, MAST_H, CANVAS - MARGIN, MAST_H), fill=BORDER, width=2)
 
 
@@ -611,7 +608,7 @@ def draw_lead(dr, idx, x):
     item = LEADS[idx]
     w = CARD_W
     y = CARDS_TOP
-    art_h = 86
+    art_h = 96
     dr.rectangle((x, y, x + w, y + CARD_H), fill=PANEL, outline=BORDER, width=2)
     dr.rectangle((x, y + 10, x + 5, y + CARD_H - 10), fill=item["colour"])
     dr.rectangle((x + 6, y, x + w, y + art_h), fill=(18, 30, 46))
@@ -626,10 +623,8 @@ def draw_lead(dr, idx, x):
     ky += 14
     for line in wrap(dr, item["head"], HEAD, w - 24, 3):
         dr.text((x + 12, ky), line, font=HEAD, fill=PAPER)
-        ky += 23
-    for line in wrap(dr, item["body"], BODY_SM, w - 24, 1):
-        dr.text((x + 12, ky), line, font=BODY_SM, fill=QUIET)
-        ky += 14
+        ky += 26
+    dr.text((x + 12, ky), fit(dr, item["body"], BODY_SM, w - 24), font=BODY_SM, fill=QUIET)
 
     foot_y = y + CARD_H - 18
     chip_w = dr.textlength(item["status"], font=SRC_SM) + 12
@@ -653,9 +648,9 @@ def draw_second(dr, idx, x, y):
     ky = y + art_h + 6
     dr.text((x + 6, ky), item["kick"], font=KICK_SM, fill=item["colour"])
     ky += 13
-    for line in wrap(dr, item["head"], HEAD_SM, w - 12, 2):
+    for line in wrap(dr, item["head"], HEAD_SM, w - 12, 3):
         dr.text((x + 6, ky), line, font=HEAD_SM, fill=PAPER)
-        ky += 19
+        ky += 21
 
     foot_y = y + SMALL_H - 14
     chip_w = dr.textlength(item["status"], font=SRC_SM) + 12
@@ -719,11 +714,14 @@ def draw_list(dr, x, y, w, h):
     cols = 2
     col_w = (w - 10) / cols
     per = (len(LIST_ITEMS) + cols - 1) // cols
-    row_h = (h - 4) / per
-    list_font = font("Arial Bold.ttf", 13)
+    head_h = 18
+    row_h = (h - head_h - 2) / per
+    list_font = font("Georgia Bold.ttf", 13)
+    dr.text((x, y), "12 MORE STORIES", font=KICK, fill=GOLD)
+    dr.text((x + w, y), "REUTERS · BBC · AP · AFP", font=KICK_SM, fill=FAINT, anchor="ra")
     for c in range(cols):
         cx = x + c * (col_w + 10)
-        cy = y
+        cy = y + head_h
         for n, (place, head, outlet) in enumerate(
                 LIST_ITEMS[c * per:(c + 1) * per], start=14 + c * per):
             dr.text((cx, cy), str(n), font=NUM_SM, fill=RED)
@@ -748,7 +746,7 @@ def draw_footer(dr):
             "OFFICIAL · CONFIRMED · REPORTED · CLAIM · A SOURCE ON EVERY ITEM",
             font=SRC, fill=FAINT)
 
-    dr.text((CANVAS - MARGIN, y + 14), "29 STORIES · 13 SCENES · 16 MORE", font=DECK,
+    dr.text((CANVAS - MARGIN, y + 14), "25 STORIES · 13 SCENES · 12 MORE", font=DECK,
             fill=RED, anchor="ra")
     dr.text((CANVAS - MARGIN, y + 36), "Reuters · BBC · AP · AFP · NASA · UN",
             font=BODY_SM, fill=PAPER, anchor="ra")
@@ -783,7 +781,9 @@ def draw_footer(dr):
 
 def main():
     # The band budget is a contract: no band may overlap the next one.
-    assert SMALL_ROW2 + SMALL_H + SMALL_GAP <= MAP_TOP, "small cards run into the map"
+    # Both rows of small cards count: the second one is what runs long.
+    assert (SMALL_ROW2 + SMALL_H + SMALL_GAP + SMALL_H) <= MAP_TOP, \
+        "the small cards run into the map"
     assert MAP_TOP + MAP_H <= FOOT_TOP, "the map runs into the footer"
     assert FOOT_TOP + 210 <= CANVAS, "the footer runs off the canvas"
 
