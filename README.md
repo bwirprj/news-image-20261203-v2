@@ -6,7 +6,7 @@
 
 [![reward](https://make.fun/badge/news-image-20261203/bwirprj/news-image-20261203-v2/reward.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 
-A single 1024×1024 editorial poster for Thursday, 3 December 2026. Twelve illustrated cards cover the day's major stories across nine regions: the Russian drone wave in Kyiv, NATO's meeting and Rubio's warning, flooding in Gaza, tanker strikes in the Strait of Hormuz, a deadly migrant boat off Mauritania, Xi and Kim's Beijing meeting, Europa Clipper's Earth flyby, the UN report on Lebanon, Southern California storms, the MLB lockout, Russia's overnight drone count, and Oxford's Word of the Year. Every card has a short bold headline and credits for the reporting outlets.
+A single 1024×1024 editorial poster for Thursday, 3 December 2026. Thirteen illustrated scene panels across the day's major world events, a world map strip with red pins on places in the news, and a dense two-column headline list of 45 sourced headlines — all designed for a picture editor to read at about 300 pixels across.
 
 ## Run it
 
