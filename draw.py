@@ -18,7 +18,6 @@ MARGIN = 26
 
 NIGHT = (10, 17, 27)
 PANEL = (19, 30, 44)
-PANEL_HI = (24, 38, 55)
 BORDER = (44, 64, 84)
 PAPER = (243, 246, 250)
 QUIET = (146, 165, 184)
@@ -63,27 +62,26 @@ NUM_SM = font("Arial Bold.ttf", 9)
 # ── Band budget ──────────────────────────────────────────────────────────
 # 0-8      the red rule at the very top
 # 8-110    the masthead: kicker, the date in large type, the day in one line
-# 116-640  thirteen scene cards: three lead cards across, then five across, then five
-# 648-794  the world map on the left, twelve more sourced headlines on the right
-# 800-1024 the closing band: what this day was, and the day in eight numbers
+# 116-764  twelve scene cards, four across in three rows
+# 772-1024 the world map on the left, twelve more sourced headlines on the right
 MAST_H = 110
-TIMELINE_TOP, TIMELINE_H = 116, 58
 CARDS_TOP = 116
-CARDS_H = 500
-MAP_TOP = 648
-MAP_H = 146
-FOOT_TOP = 800
+CARDS_H = 648
+MAP_TOP = 772
+MAP_H = 252
 
-CARD_W = (CANVAS - 2 * MARGIN - 2 * 10) / 3
-CARD_H = 236
-SMALL_W = (CANVAS - 2 * MARGIN - 4 * 9) / 5
-SMALL_H = 136
-SMALL_ROW2 = CARDS_TOP + CARD_H + 10
-SMALL_GAP = 10
+CARD_W = (CANVAS - 2 * MARGIN - 3 * 9) / 4
+CARD_H = 210
+SMALL_W = CARD_W
+SMALL_H = CARD_H
+SMALL_ROW2 = CARDS_TOP + CARD_H + 9
+SMALL_GAP = 9
 
-MAP_W = 330
+MAP_W = 440
 LIST_X = MARGIN + MAP_W + 14
-LIST_W = CANVAS - MARGIN - LIST_X
+LIST_W = 348
+NUM_X = LIST_X + LIST_W + 16
+NUM_W = CANVAS - MARGIN - NUM_X
 STATUS_COLOURS = {
     "OFFICIAL": (32, 96, 62),
     "CONFIRMED": (34, 66, 122),
@@ -104,7 +102,7 @@ LEADS = [
          src="BBC / AFP / EURONEWS", badge="224 DEAD", status="OFFICIAL"),
     dict(no=3, kick="EAST ASIA / DIPLOMACY", colour=GREEN, art="flags",
          head="Kim ends Beijing visit; Xi and Kim pledge closer ties",
-         body="Kim Jong Un closed his first state visit to China in 15 years.",
+         body="Kim Jong Un ended a state visit to China and met Xi again.",
          src="REUTERS / KYODO / DW", badge="STATE VISIT", status="CONFIRMED"),
 ]
 
@@ -145,20 +143,6 @@ SECOND = [
          head="Europa Clipper flies by Earth tonight",
          body="A gravity assist on the way to Jupiter.",
          src="NASA / JPL", badge="TONIGHT", status="OFFICIAL"),
-    dict(no=13, kick="ASIA / DIPLOMACY", colour=GOLD, art="gate",
-         head="India and Bangladesh open talks",
-         body="Delegates met in New Delhi.",
-         src="ANI / BDNAWS24", badge="TALKS", status="REPORTED"),
-]
-
-# The day as a timeline, in UTC. Each entry is when it was reported.
-TIMELINE = [
-    ("OVERNIGHT", "Russia drones downed", "918 drones"),
-    ("EARLY", "Kim ends Beijing visit", "state visit ends"),
-    ("MORNING", "Clipper reaches Earth", "flyby, 20:14 UTC"),
-    ("MORNING", "NATO ministers meet", "Brussels"),
-    ("DAYTIME", "Salvadoran troops out", "hardline exit"),
-    ("EVENING", "Hormuz tanker hit", "Brent $96"),
 ]
 
 # The remaining sourced stories: place, headline, outlet.
@@ -175,9 +159,10 @@ LIST_ITEMS = [
     ("VENEZUELA", "Interim president pardons protesters", "AP"),
     ("KOREA", "Central bank sees 2.4% growth", "REUTERS"),
     ("CHINA", "Eases rare earth export controls", "REUTERS"),
-    ("OXFORD", "\"Slopaganda\" is Word of the Year", "OXFORD"),
+    ("OXFORD", "Word of the Year: Slopaganda", "OXFORD"),
+    ("NEW DELHI", "India and Bangladesh open talks", "ANI"),
 ]
-# The thirteen pictured stories, in story order, as lon/lat.
+# The twelve pictured stories, in story order, as lon/lat.
 # 12 is the Clipper's flyby, so it sits in the corner with an orbit arc.
 PINS = [
     ("KYIV", 30.5, 50.4),          # 1  Russian strikes
@@ -192,7 +177,6 @@ PINS = [
     ("BRUSSELS", 4.4, 50.8),       # 10 NATO ministers
     ("MEXICO", -99.1, 19.4),       # 11 third quake
     ("EUROPA", 0.0, 0.0),          # 12 Clipper flyby, shown in orbit
-    ("NEW DELHI", 77.2, 28.6),     # 13 India-Bangladesh talks
 ]
 
 
@@ -517,25 +501,6 @@ def art_space(dr, x, y, w, h):
             fill=(200, 196, 186), width=2)
 
 
-def art_gate(dr, x, y, w, h):
-    dr.rectangle((x, y, x + w, y + h * 0.66), fill=(178, 206, 228))
-    dr.rectangle((x, y + h * 0.66, x + w, y + h), fill=(198, 190, 172))
-    for px in (0.24, 0.72):
-        dr.rectangle((x + w * px, y + h * 0.22, x + w * (px + 0.05), y + h * 0.68), fill=(226, 218, 200))
-    dr.rectangle((x + w * 0.22, y + h * 0.20, x + w * 0.79, y + h * 0.26), fill=(238, 232, 216))
-    dr.rectangle((x + w * 0.30, y + h * 0.20, x + w * 0.71, y + h * 0.26), fill=(196, 74, 56))
-    dr.rectangle((x + w * 0.14, y + h * 0.40, x + w * 0.30, y + h * 0.56), fill=(206, 148, 48))
-    dr.rectangle((x + w * 0.14, y + h * 0.48, x + w * 0.30, y + h * 0.56), fill=WHITE)
-    dr.rectangle((x + w * 0.14, y + h * 0.56, x + w * 0.30, y + h * 0.62), fill=(46, 118, 66))
-    dr.rectangle((x + w * 0.72, y + h * 0.40, x + w * 0.88, y + h * 0.56), fill=(26, 116, 62))
-    dr.rectangle((x + w * 0.72, y + h * 0.48, x + w * 0.88, y + h * 0.56), fill=(190, 34, 40))
-    for fx in (0.44, 0.58):
-        dr.ellipse((x + w * fx - w * 0.04, y + h * 0.56, x + w * fx + w * 0.04, y + h * 0.64),
-                   fill=(214, 160, 122))
-    dr.rectangle((x + w * 0.46, y + h * 0.64, x + w * 0.56, y + h * 0.80), fill=(70, 74, 92))
-    dr.rectangle((x + w * 0.42, y + h * 0.80, x + w * 0.60, y + h * 0.84), fill=(120, 78, 54))
-
-
 ART = {
     "kyiv": art_kyiv,
     "boat": art_boat,
@@ -549,7 +514,6 @@ ART = {
     "nato": art_nato,
     "quake": art_quake,
     "space": art_space,
-    "gate": art_gate,
 }
 
 
@@ -576,86 +540,40 @@ def draw_masthead(dr):
     dr.rectangle((0, 0, CANVAS, 8), fill=RED)
     dr.text((MARGIN, 18), "THURSDAY  /  ONE DAY  /  ONE IMAGE", font=DECK, fill=GOLD)
     dr.text((MARGIN - 3, 38), "3 DECEMBER 2026", font=DISPLAY, fill=PAPER)
-    dr.text((CANVAS - MARGIN, 22), "13 SCENES", font=DECK, fill=RED, anchor="ra")
+    dr.text((CANVAS - MARGIN, 22), "12 SCENES", font=DECK, fill=RED, anchor="ra")
     dr.text((CANVAS - MARGIN, 40), "12 REGIONS", font=DECK, fill=QUIET, anchor="ra")
     dr.text((CANVAS - MARGIN, 58), "6 FIELDS", font=DECK, fill=QUIET, anchor="ra")
     dr.text((CANVAS - MARGIN, 76), "25 STORIES", font=DECK, fill=GOLD, anchor="ra")
     dr.line((MARGIN, MAST_H, CANVAS - MARGIN, MAST_H), fill=BORDER, width=2)
 
 
-def draw_timeline(dr):
-    """The day in UTC, as a row of hours with the stories that landed on them."""
-    y = TIMELINE_TOP
-    dr.rectangle((MARGIN, y, CANVAS - MARGIN, y + TIMELINE_H), fill=PANEL, outline=BORDER, width=1)
-    dr.text((MARGIN + 10, y + 6), "THE DAY, HOUR BY HOUR", font=KICK_SM, fill=GOLD)
-
-    hours = ["00:00", "04:00", "08:00", "12:00", "16:00", "20:00"]
-    slot = (CANVAS - 2 * MARGIN - 20) / 6
-    for i, hour in enumerate(hours):
-        hx = MARGIN + 10 + i * slot
-        dr.text((hx, y + 20), hour, font=SRC, fill=FAINT)
-        if i:
-            dr.line((hx - 8, y + 21, hx - 8, y + TIMELINE_H - 6), fill=BORDER, width=1)
-
-    for i, (when, what, note) in enumerate(TIMELINE):
-        hx = MARGIN + 10 + i * slot
-        dr.ellipse((hx - 4, y + 33, hx + 4, y + 41), fill=RED)
-        dr.text((hx + 10, y + 31), when, font=SRC, fill=GOLD)
-        dr.text((hx + 10, y + 40), fit(dr, what, SRC_SM, slot - 14), font=SRC_SM, fill=PAPER)
-
-
-def draw_lead(dr, idx, x):
-    item = LEADS[idx]
+def draw_card(dr, item, x, y):
+    """One scene card: the picture, the region tag, the headline, the source."""
     w = CARD_W
-    y = CARDS_TOP
-    art_h = 96
-    dr.rectangle((x, y, x + w, y + CARD_H), fill=PANEL, outline=BORDER, width=2)
+    art_h = 74
+    dr.rectangle((x, y, x + w, y + CARD_H), fill=PANEL, outline=BORDER, width=1)
     dr.rectangle((x, y + 10, x + 5, y + CARD_H - 10), fill=item["colour"])
     dr.rectangle((x + 6, y, x + w, y + art_h), fill=(18, 30, 46))
     ART[item["art"]](dr, x + 6, y, w - 6, art_h)
-    number_disc(dr, x + 22, y + 20, item["no"], 13)
-    bw = dr.textlength(item["badge"], font=SRC) + 14
-    dr.rectangle((x + w - bw - 6, y + art_h - 20, x + w - 6, y + art_h - 4), fill=RED)
-    dr.text((x + w - bw - 6 + 7, y + art_h - 17), item["badge"], font=SRC, fill=WHITE)
+    number_disc(dr, x + 20, y + 18, item["no"], 12)
+    bw = dr.textlength(item["badge"], font=SRC_SM) + 12
+    dr.rectangle((x + w - bw - 5, y + art_h - 18, x + w - 5, y + art_h - 4), fill=RED)
+    dr.text((x + w - bw - 5 + 6, y + art_h - 16), item["badge"], font=SRC_SM, fill=WHITE)
 
-    ky = y + art_h + 8
-    dr.text((x + 12, ky), item["kick"], font=KICK_SM, fill=item["colour"])
-    ky += 14
-    for line in wrap(dr, item["head"], HEAD, w - 24, 3):
-        dr.text((x + 12, ky), line, font=HEAD, fill=PAPER)
-        ky += 26
-    dr.text((x + 12, ky), fit(dr, item["body"], BODY_SM, w - 24), font=BODY_SM, fill=QUIET)
-
-    foot_y = y + CARD_H - 18
-    chip_w = dr.textlength(item["status"], font=SRC_SM) + 12
-    dr.text((x + 12, foot_y), fit(dr, item["src"], SRC_SM, w - 24 - chip_w), font=SRC_SM, fill=FAINT)
-    status_chip(dr, x + w - 12 - chip_w, foot_y - 1, item["status"])
-
-
-def draw_second(dr, idx, x, y):
-    item = SECOND[idx]
-    w = SMALL_W
-    art_h = 40
-    dr.rectangle((x, y, x + w, y + SMALL_H), fill=PANEL, outline=BORDER, width=1)
-    dr.rectangle((x, y, x + w, y + art_h), fill=(18, 30, 46))
-    ART[item["art"]](dr, x, y, w, art_h)
-    dr.rectangle((x, y + art_h, x + w, y + art_h + 2), fill=item["colour"])
-    number_disc(dr, x + 13, y + 13, item["no"], 10)
-    bw = dr.textlength(item["badge"], font=SRC_SM) + 10
-    dr.rectangle((x + w - bw - 4, y + art_h - 14, x + w - 4, y + art_h - 3), fill=RED)
-    dr.text((x + w - bw - 4 + 5, y + art_h - 12), item["badge"], font=SRC_SM, fill=WHITE)
-
-    ky = y + art_h + 6
-    dr.text((x + 6, ky), item["kick"], font=KICK_SM, fill=item["colour"])
+    ky = y + art_h + 7
+    dr.text((x + 11, ky), item["kick"], font=KICK_SM, fill=item["colour"])
     ky += 13
-    for line in wrap(dr, item["head"], HEAD_SM, w - 12, 3):
-        dr.text((x + 6, ky), line, font=HEAD_SM, fill=PAPER)
-        ky += 21
+    for line in wrap(dr, item["head"], HEAD, w - 22, 3):
+        dr.text((x + 11, ky), line, font=HEAD, fill=PAPER)
+        ky += 25
+    for line in wrap(dr, item["body"], BODY_SM, w - 22, 2):
+        dr.text((x + 11, ky), line, font=BODY_SM, fill=QUIET)
+        ky += 14
 
-    foot_y = y + SMALL_H - 14
+    foot_y = y + CARD_H - 16
     chip_w = dr.textlength(item["status"], font=SRC_SM) + 12
-    dr.text((x + 6, foot_y), fit(dr, item["src"], SRC_SM, w - 16 - chip_w), font=SRC_SM, fill=FAINT)
-    status_chip(dr, x + w - 6 - chip_w, foot_y - 1, item["status"])
+    dr.text((x + 11, foot_y), fit(dr, item["src"], SRC_SM, w - 22 - chip_w), font=SRC_SM, fill=FAINT)
+    status_chip(dr, x + w - 11 - chip_w, foot_y - 1, item["status"])
 
 
 def draw_map(dr, x, y, w, h):
@@ -699,111 +617,71 @@ def draw_map(dr, x, y, w, h):
     dr.text((sx - tw / 2, sy - 6), "12", font=NUM_SM, fill=WHITE)
 
     dr.text((x + 10, y + 6), "THE DAY ON THE MAP", font=KICK, fill=PAPER)
-    dr.text((x + w - 10, y + 6), "13 PINS", font=KICK_SM, fill=GOLD, anchor="ra")
+    dr.text((x + w - 10, y + 6), "12 PINS", font=KICK_SM, fill=GOLD, anchor="ra")
     dr.text((x + 10, y + h - 13),
             "Pin 12 is the Clipper's flyby.",
             font=SRC_SM, fill=QUIET)
 
 
 def draw_list(dr, x, y, w, h):
-    """Two columns of one-line items: number, headline, outlet.
+    """One column of one-line items: number, headline, outlet.
 
     The place is not repeated: the map beside this list pins every story's
-    location, and the column is too narrow for both a place and a headline.
+    location, and one column keeps the whole headline on one line.
     """
-    cols = 2
-    col_w = (w - 10) / cols
-    per = (len(LIST_ITEMS) + cols - 1) // cols
     head_h = 18
-    row_h = (h - head_h - 2) / per
-    list_font = font("Georgia Bold.ttf", 13)
-    dr.text((x, y), "12 MORE STORIES", font=KICK, fill=GOLD)
-    dr.text((x + w, y), "REUTERS · BBC · AP · AFP", font=KICK_SM, fill=FAINT, anchor="ra")
-    for c in range(cols):
-        cx = x + c * (col_w + 10)
-        cy = y + head_h
-        for n, (place, head, outlet) in enumerate(
-                LIST_ITEMS[c * per:(c + 1) * per], start=14 + c * per):
-            dr.text((cx, cy), str(n), font=NUM_SM, fill=RED)
-            ow = dr.textlength(" (" + outlet + ")", font=SRC_SM)
-            dr.text((cx + 16, cy - 1),
-                    fit(dr, head, list_font, col_w - 19 - ow), font=list_font, fill=PAPER)
-            dr.text((cx + col_w - ow, cy + 2), "(" + outlet + ")", font=SRC_SM, fill=FAINT)
-            cy += row_h
+    row_h = (h - head_h - 2) / len(LIST_ITEMS)
+    list_font = font("Georgia Bold.ttf", 14)
+    dr.text((x, y), "13 MORE STORIES", font=KICK, fill=GOLD)
+    cy = y + head_h
+    for n, (place, head, outlet) in enumerate(LIST_ITEMS, start=14):
+        dr.text((x, cy), str(n), font=NUM_SM, fill=RED)
+        tw = dr.textlength(head, font=list_font)
+        dr.text((x + 18, cy - 1), head, font=list_font, fill=PAPER)
+        dr.text((x + 24 + tw, cy + 2), "(" + outlet + ")", font=SRC_SM, fill=FAINT)
+        cy += row_h
 
-def draw_footer(dr):
-    y = FOOT_TOP
-    dr.rectangle((0, y, CANVAS, CANVAS), fill=PANEL_HI)
-    dr.rectangle((0, y, CANVAS, y + 3), fill=RED)
-    dr.text((MARGIN, y + 14), "THIS IS 3 DECEMBER 2026", font=DECK, fill=GOLD)
-    dr.text((MARGIN, y + 36),
-            "Every story above happened, or was first reported, on Thursday 3 December 2026, "
-            "in any time zone.", font=BODY_SM, fill=PAPER)
-    dr.text((MARGIN, y + 54),
-            "Scenes are drawn, not photographs. Counts of killed, prices and figures are as "
-            "reported on the day.", font=BODY_SM, fill=QUIET)
-    dr.text((MARGIN, y + 72),
-            "OFFICIAL · CONFIRMED · REPORTED · CLAIM · A SOURCE ON EVERY ITEM",
-            font=SRC, fill=FAINT)
 
-    dr.text((CANVAS - MARGIN, y + 14), "25 STORIES · 13 SCENES · 12 MORE", font=DECK,
-            fill=RED, anchor="ra")
-    dr.text((CANVAS - MARGIN, y + 36), "Reuters · BBC · AP · AFP · NASA · UN",
-            font=BODY_SM, fill=PAPER, anchor="ra")
-    dr.text((CANVAS - MARGIN, y + 54), "12 regions · 6 fields", font=BODY_SM, fill=QUIET, anchor="ra")
-    dr.text((CANVAS - MARGIN, y + 72), "1 December 2026 is not this day",
-            font=SRC, fill=FAINT, anchor="ra")
-
-    # The day in numbers, so a reader gets the scale without reading a headline.
-    band_y = y + 92
-    dr.line((MARGIN, band_y, CANVAS - MARGIN, band_y), fill=BORDER, width=1)
-    dr.text((MARGIN, band_y + 8), "THE DAY IN NUMBERS", font=KICK, fill=GOLD)
-
+def draw_numbers(dr, x, y, w, h):
+    """The day in a few large numbers, so scale reads without reading a headline."""
+    dr.text((x, y), "THE DAY IN NUMBERS", font=KICK, fill=GOLD)
+    value_font = font("Arial Black.ttf", 26)
+    label_font = font("Arial Bold.ttf", 11)
     numbers = [
         ("25", "killed in Ukraine"),
         ("224", "dead off Mauritania"),
-        ("918", "Russian drones downed"),
         ("96", "Brent crude, dollars"),
-        ("20k+", "tents flooded in Gaza"),
         ("850+", "drones downed overnight"),
-        ("3", "quakes in three days in Mexico"),
-        ("10th", "MLB work stoppage"),
     ]
-    col_w = (CANVAS - 2 * MARGIN) / len(numbers)
-    value_font = font("Arial Black.ttf", 26)
-    label_font = font("Arial Bold.ttf", 11)
-    for i, (value, label) in enumerate(numbers):
-        nx = MARGIN + i * col_w
-        dr.text((nx, band_y + 28), value, font=value_font, fill=PAPER)
-        for j, line in enumerate(wrap(dr, label, label_font, col_w - 14, 2)):
-            dr.text((nx, band_y + 62 + j * 13), line, font=label_font, fill=QUIET)
-
+    row_h = (h - 22) / len(numbers)
+    cy = y + 22
+    for value, label in numbers:
+        dr.text((x, cy), value, font=value_font, fill=PAPER)
+        for j, line in enumerate(wrap(dr, label, label_font, w, 2)):
+            dr.text((x, cy + 29 + j * 13), line, font=label_font, fill=QUIET)
+        cy += row_h
 
 def main():
     # The band budget is a contract: no band may overlap the next one.
-    # Both rows of small cards count: the second one is what runs long.
-    assert (SMALL_ROW2 + SMALL_H + SMALL_GAP + SMALL_H) <= MAP_TOP, \
-        "the small cards run into the map"
-    assert MAP_TOP + MAP_H <= FOOT_TOP, "the map runs into the footer"
-    assert FOOT_TOP + 210 <= CANVAS, "the footer runs off the canvas"
+    assert (CARDS_TOP + 3 * CARD_H + 2 * SMALL_GAP) <= MAP_TOP, \
+        "the cards run into the map"
+    assert MAP_TOP + MAP_H <= CANVAS, "the map runs off the canvas"
 
     im = Image.new("RGB", (CANVAS, CANVAS), NIGHT)
     dr = ImageDraw.Draw(im)
     draw_background(dr)
     draw_masthead(dr)
 
-    for i in range(3):
-        draw_lead(dr, i, MARGIN + i * (CARD_W + 10))
-    for i in range(10):
-        col, row = i % 5, i // 5
-        x = MARGIN + col * (SMALL_W + 9)
-        y = SMALL_ROW2 + row * (SMALL_H + SMALL_GAP)
-        draw_second(dr, i, x, y)
+    cards = LEADS + SECOND
+    for i, item in enumerate(cards):
+        col, row = i % 4, i // 4
+        x = MARGIN + col * (CARD_W + 9)
+        y = CARDS_TOP + row * (CARD_H + SMALL_GAP)
+        draw_card(dr, item, x, y)
 
     draw_map(dr, MARGIN, MAP_TOP, MAP_W, MAP_H)
     draw_list(dr, LIST_X, MAP_TOP + 2, LIST_W, MAP_H - 4)
-
-    draw_footer(dr)
+    draw_numbers(dr, NUM_X, MAP_TOP + 2, NUM_W, MAP_H - 4)
 
     out = Path(__file__).resolve().parent / "entry.png"
     im.save(out, "PNG", optimize=True)
